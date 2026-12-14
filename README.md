@@ -1,5 +1,7 @@
 # SRC YA hub 🏡
 
+*Version 0.1 (Milestone 1), running on demo data.*
+
 A private hub for the leaders of the SRC young adult group. It looks like a little town in a valley. You walk your character along the path, and each building is a different part of the planning:
 
 | Building | What it is | Status |
