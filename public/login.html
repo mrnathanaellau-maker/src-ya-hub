@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · SRC YA hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/common.css">
+</head>
+<body>
+<main class="login-wrap">
+  <div class="card login">
+    <div class="brand">
+      <svg viewBox="0 0 20 20" aria-hidden="true" width="22" height="22"><path d="M2 10 L10 3 L18 10 V17 H2Z" fill="#e8702a"/><rect x="8" y="11" width="4" height="6" fill="#fff"/></svg>
+      SRC YA hub
+    </div>
+    <h1>Welcome, leaders.</h1>
+
+    <form id="step1" novalidate>
+      <p class="lede" style="margin:0 0 14px">Enter the leaders' passcode to open the valley.</p>
+      <label for="passcode">Passcode</label>
+      <input id="passcode" name="passcode" type="password" autocomplete="current-password" required>
+      <p id="err1" class="error hidden" role="alert"></p>
+      <p style="margin:16px 0 0"><button class="btn" id="go1" type="submit">Continue</button></p>
+    </form>
+
+    <form id="step2" class="hidden" novalidate>
+      <p class="lede" style="margin:0 0 14px">Passcode accepted. Who is walking in?</p>
+      <label for="name">Your name</label>
+      <select id="name" name="name" required></select>
+      <p id="err2" class="error hidden" role="alert"></p>
+      <p style="margin:16px 0 0"><button class="btn" id="go2" type="submit">Enter the valley</button></p>
+    </form>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script src="/login.js"></script>
+</body>
+</html>

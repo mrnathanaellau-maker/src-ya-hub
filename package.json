@@ -1,0 +1,12 @@
+{
+  "name": "src-ya-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leaders hub for the SRC young adult group: a walkable valley town where each building is a page.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "demo": "HUB_PASSCODE=demo SESSION_SECRET=local-demo-secret-1234567890-abcdef LEADER_NAMES=Avery,Rowan,Jordan node dev-server.js",
+    "test": "node test/auth.test.js && node test/data.test.js"
+  }
+}

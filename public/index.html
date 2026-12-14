@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SRC YA hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/valley.css">
+</head>
+<body>
+
+<!-- Small screens get a plain list instead of the walkable valley -->
+<header class="mini-top">
+  <span class="mini-brand">SRC YA hub</span>
+  <span class="mini-right"><span id="who-mini"></span><button type="button" id="logout-mini">Sign out</button></span>
+</header>
+
+<main>
+<div class="scene" id="scene">
+
+  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdcbd9"/><stop offset=".45" stop-color="#e4cfd6"/><stop offset=".72" stop-color="#f5cfb6"/><stop offset="1" stop-color="#f1c498"/></linearGradient>
+      <radialGradient id="glow" cx=".62" cy=".6" r=".5"><stop offset="0" stop-color="#ffe6c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffe6c4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4a93f"/><stop offset=".5" stop-color="#a9ad47"/><stop offset="1" stop-color="#7f9c47"/></linearGradient>
+      <linearGradient id="hill2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4a23f"/><stop offset=".5" stop-color="#8fa745"/><stop offset="1" stop-color="#6f9145"/></linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d6bd" stop-opacity="0"/><stop offset=".55" stop-color="#f7d6bd" stop-opacity=".55"/><stop offset="1" stop-color="#f7d6bd" stop-opacity="0"/></linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9c8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe9c8" stop-opacity="0"/></linearGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <rect width="1600" height="900" fill="url(#glow)"/>
+    <path d="M0 575 L0 335 L55 262 L140 188 L200 200 L262 285 L335 402 L430 520 L500 575Z" fill="#b3a2b6"/>
+    <path d="M140 188 L200 200 L262 285 L236 420 L186 330 L150 250Z" fill="#d6bfc6"/>
+    <path d="M200 200 L262 285 L335 402 L300 470 L240 410Z" fill="#9b8aa0"/>
+    <path d="M880 560 L1060 478 L1170 445 L1290 482 L1420 432 L1600 478 L1600 580 L880 580Z" fill="#c8abad"/>
+    <path d="M980 580 L1200 510 L1400 528 L1600 488 L1600 600 L980 600Z" fill="#bb9f9d"/>
+    <rect x="0" y="470" width="1600" height="160" fill="url(#haze)"/>
+    <path d="M0 540 C220 480 430 520 690 565 S1180 575 1600 500 L1600 720 L0 720Z" fill="url(#hill)"/>
+    <path d="M0 540 C220 480 430 520 690 565 L690 640 L0 640Z" fill="url(#sun)"/>
+    <g opacity=".55">
+      <rect x="305" y="545" width="50" height="32" fill="#d8c7b6"/><path d="M298 548 L330 522 L362 548Z" fill="#9b8486"/>
+      <rect x="853" y="538" width="58" height="36" fill="#d8c7b6"/><path d="M846 541 L882 512 L918 541Z" fill="#9b8486"/>
+      <rect x="1158" y="548" width="48" height="30" fill="#d8c7b6"/><path d="M1151 551 L1182 526 L1213 551Z" fill="#9b8486"/>
+    </g>
+    <path d="M0 610 C300 575 620 625 920 630 S1400 610 1600 598 L1600 780 L0 780Z" fill="url(#hill2)"/>
+    <rect x="0" y="730" width="1600" height="170" fill="#78a042"/>
+    <path d="M0 668 C300 640 600 692 900 666 S1400 650 1600 672 L1600 746 C1400 728 1200 752 900 742 S300 728 0 744Z" fill="#e6cda5" opacity=".92"/>
+    <g fill="#3a2c3a" opacity=".16">
+      <ellipse cx="190" cy="659" rx="88" ry="7"/><ellipse cx="470" cy="659" rx="52" ry="6"/><ellipse cx="760" cy="659" rx="72" ry="6"/><ellipse cx="1050" cy="659" rx="82" ry="6"/><ellipse cx="1300" cy="659" rx="68" ry="6"/><ellipse cx="1505" cy="659" rx="60" ry="6"/><ellipse cx="600" cy="659" rx="30" ry="5"/><ellipse cx="1180" cy="661" rx="26" ry="5"/>
+    </g>
+    <g><rect x="596" y="600" width="9" height="56" fill="#5a3b2a"/><ellipse cx="600" cy="585" rx="38" ry="44" fill="#b8612c"/><ellipse cx="588" cy="575" rx="22" ry="26" fill="#cf8a3a" opacity=".8"/></g>
+    <g><rect x="1176" y="610" width="8" height="48" fill="#5a3b2a"/><ellipse cx="1180" cy="596" rx="32" ry="38" fill="#c2702f"/></g>
+    <!-- Town Hall -->
+    <g><rect x="130" y="560" width="120" height="95" fill="#efe3d1"/><rect x="215" y="560" width="35" height="95" fill="#dccdb8"/><path d="M112 566 L190 498 L268 566Z" fill="#4a4547"/><rect x="225" y="515" width="16" height="38" fill="#6b5a55"/><rect x="178" y="606" width="26" height="49" rx="3" fill="#8a5a3c"/><rect x="143" y="582" width="22" height="22" fill="#f6c97a"/><rect x="215" y="582" width="22" height="22" fill="#f6c97a"/></g>
+    <!-- Clock Tower (hands are turned by valley.js to show the real time) -->
+    <g><rect x="440" y="430" width="60" height="225" fill="#d9cdbd"/><rect x="478" y="430" width="22" height="225" fill="#c6b9a7"/><path d="M428 436 L470 366 L512 436Z" fill="#8a4f3f"/><circle cx="470" cy="482" r="20" fill="#fff6e6" stroke="#5b4a44" stroke-width="3"/><path id="hand-h" d="M470 482 V470" stroke="#5b4a44" stroke-width="3.5" stroke-linecap="round" fill="none"/><path id="hand-m" d="M470 482 V466" stroke="#5b4a44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M456 655 V620 a14 14 0 0 1 28 0 V655Z" fill="#6b4a3a"/><rect x="458" y="540" width="10" height="22" fill="#f6c97a"/></g>
+    <!-- Chapel -->
+    <g><rect x="710" y="572" width="100" height="83" fill="#f4ece0"/><rect x="785" y="572" width="25" height="83" fill="#e2d6c4"/><path d="M698 578 L760 522 L822 578Z" fill="#7a5a56"/><rect x="744" y="474" width="32" height="52" fill="#efe3d1"/><path d="M738 478 L760 424 L782 478Z" fill="#7a5a56"/><path d="M760 424 V398 M751 407 H769" stroke="#5b4a44" stroke-width="3" stroke-linecap="round"/><path d="M746 655 V620 a14 14 0 0 1 28 0 V655Z" fill="#8a5a3c"/><path d="M722 600 v-14 a8 8 0 0 1 16 0 v14Z" fill="#f6c97a"/><path d="M782 600 v-14 a8 8 0 0 1 16 0 v14Z" fill="#f6c97a"/></g>
+    <!-- Workshop -->
+    <g><rect x="990" y="588" width="120" height="67" fill="#b98a5e"/><rect x="1080" y="588" width="30" height="67" fill="#a47a52"/><path d="M978 594 L1050 542 L1122 594Z" fill="#6a4a3c"/><rect x="1086" y="548" width="14" height="32" fill="#8a7a72"/><rect x="1020" y="612" width="50" height="43" fill="#8f6544"/><path d="M1045 612 V655 M1020 633 H1070" stroke="#6a4a3c" stroke-width="3"/></g>
+    <!-- Post Office (opens in Milestone 2) -->
+    <g class="soon-art"><rect x="1255" y="592" width="90" height="63" fill="#e9d7c4"/><path d="M1243 598 L1300 552 L1357 598Z" fill="#b5493f"/><rect x="1285" y="618" width="26" height="37" rx="3" fill="#8a5a3c"/><rect x="1264" y="608" width="16" height="16" fill="#f6c97a"/><rect x="1322" y="608" width="16" height="16" fill="#f6c97a"/><rect x="1376" y="630" width="4" height="26" fill="#5a3b2a"/><rect x="1366" y="616" width="24" height="16" rx="4" fill="#c0392b"/><path d="M1390 618 V604 H1402 V611 H1390" fill="#f2b233"/></g>
+    <!-- Craft Shed (opens in Milestone 2) -->
+    <g class="soon-art"><rect x="1465" y="602" width="80" height="53" fill="#cdb6d9"/><path d="M1455 608 L1505 572 L1555 608Z" fill="#5b4a7a"/><rect x="1488" y="624" width="30" height="31" rx="3" fill="#7a6296"/><path d="M1450 622 Q1505 640 1560 622" stroke="#5a3b2a" stroke-width="1.5" fill="none"/><path d="M1462 627 l8 0 l-4 10z M1482 632 l8 0 l-4 10z M1502 634 l8 0 l-4 10z M1522 632 l8 0 l-4 10z M1542 627 l8 0 l-4 10z" fill="#e8702a"/></g>
+    <g filter="url(#soft)" fill="#ffd98a" opacity=".75">
+      <circle cx="154" cy="593" r="16"/><circle cx="226" cy="593" r="16"/><circle cx="463" cy="551" r="12"/><circle cx="730" cy="598" r="13"/><circle cx="790" cy="598" r="13"/><circle cx="1272" cy="616" r="13"/><circle cx="1330" cy="616" r="13"/>
+    </g>
+  </svg>
+
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="cloud c3" aria-hidden="true"></div>
+  <span class="puff" aria-hidden="true"></span><span class="puff p2" aria-hidden="true"></span><span class="puff p3" aria-hidden="true"></span>
+
+  <div class="flowers far" aria-hidden="true"></div>
+  <div class="flowers mid" aria-hidden="true"></div>
+  <div class="flowers near" aria-hidden="true"></div>
+
+  <div id="hits"></div>
+  <div id="labels"></div>
+  <div id="npcs" aria-hidden="true"></div>
+
+  <div class="me" id="me" aria-hidden="true">
+    <span class="tag you"><span class="dot"></span><span id="me-name">You</span></span>
+    <div class="bob"><div class="flip" id="me-flip">
+      <svg viewBox="0 0 24 40" aria-hidden="true"><ellipse cx="12" cy="38" rx="9" ry="2" fill="#2a2733" opacity=".2"/><rect x="6.5" y="15" width="11" height="20" rx="5.5" fill="#e8702a"/><circle cx="12" cy="9" r="6.2" fill="#f1cba8"/><path d="M5.8 9 a6.2 6.2 0 0 1 12.4 0 c-3 -2.5 -9.4 -2.5 -12.4 0z" fill="#3a2f2c"/></svg>
+    </div></div>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Fast travel">
+    <span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10 L10 3 L18 10 V17 H2Z" fill="#e8702a"/><rect x="8" y="11" width="4" height="6" fill="#fff"/></svg>SRC YA hub</span>
+    <span id="nav-buttons" class="nav-buttons"></span>
+    <span class="who-pill"><span id="who"></span></span>
+    <button type="button" class="out" id="logout">Sign out</button>
+  </nav>
+
+  <div class="hero">
+    <span class="chip" id="demo-chip">Leaders only</span>
+    <h1>Welcome to the valley.</h1>
+    <p>Plan Friday, share the load, and see who is out walking.</p>
+    <button type="button" class="pillbtn" id="start">Walk to the Clock Tower →</button>
+  </div>
+
+  <aside class="card" id="card" aria-live="polite">
+    <div class="card-top"><span id="c-sub" class="c-sub"></span><span id="c-ms" class="c-ms"></span></div>
+    <h2 id="c-title"></h2>
+    <div id="c-items" class="c-items"></div>
+    <p id="c-note" class="c-note"></p>
+    <a id="c-inside" class="c-inside hidden" href="/"></a>
+  </aside>
+
+  <div class="controls">
+    <button type="button" id="prev" aria-label="Walk left to the previous building"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 L6 10 L12 16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span id="here" class="here"></span>
+    <button type="button" id="next" aria-label="Walk right to the next building"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4 L14 10 L8 16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div class="hint">Walk with the ← → keys. Press Enter to go inside.</div>
+</div>
+
+<section class="list" id="list" aria-label="Buildings"></section>
+</main>
+
+<script src="/common.js"></script>
+<script src="/valley.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Shared look for the inside pages (Clock Tower, Chapel, Workshop, sign-in). */
+:root {
+  --ink: #1f1d2b;
+  --ink2: #3a3644;
+  --muted: #4a4655;
+  --accent: #e8702a;
+  --violet: #6d4fb0;
+  --lav: #efe9f7;
+  --card: #ffffff;
+  --shadow: 0 4px 18px rgba(60, 40, 70, .08);
+  --ready-bg: #e3f2e8; --ready-fg: #1f6b40;
+  --draft-bg: #fbf0d3; --draft-fg: #7a4e00;
+  --miss-bg: #fbe3e0; --miss-fg: #9b2222;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#dcd6e2, #f3dfd2 55%, #f6e8d4) #f6e8d4;
+  min-height: 100vh;
+}
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(255, 255, 255, .94); border-radius: 999px; padding: 8px 8px 8px 22px;
+  box-shadow: 0 6px 24px rgba(60, 40, 70, .12);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.brand small { font-weight: 500; color: var(--muted); font-size: 15px; }
+.topbar .right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.chip { background: var(--lav); color: #4a3a78; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+.btn {
+  background: var(--ink); color: #fff; border: 0; text-decoration: none; border-radius: 999px;
+  padding: 10px 20px; font-size: 14px; font-weight: 600; display: inline-block;
+}
+.btn.light { background: #fff; color: var(--ink); border: 2px solid #d9d2e3; }
+
+h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 0; font-size: 22px; font-weight: 700; }
+h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.lede { margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink2); max-width: 70ch; }
+
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { background: var(--card); border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.tile { flex: 1 1 260px; }
+.tile .label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.tile .big { font-size: 40px; font-weight: 700; line-height: 1; display: flex; align-items: center; gap: 8px; }
+.tile .big.small { font-size: 22px; line-height: 1.1; }
+.tile .sub { font-size: 14px; color: var(--ink2); line-height: 1.45; }
+
+.week { flex: 1 1 240px; text-align: left; border: 0; color: var(--ink); text-decoration: none; gap: 10px; }
+.week:hover { box-shadow: 0 6px 24px rgba(60, 40, 70, .16); }
+.week.current { box-shadow: 0 0 0 3px var(--ink), var(--shadow); }
+.week .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.week .top .wk { color: var(--violet); }
+.week .name { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.week .topic { font-size: 14px; line-height: 1.4; color: var(--ink2); }
+.week .meta { font-size: 13px; color: var(--muted); }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 13px; font-weight: 700; }
+.pill svg { width: 16px; height: 16px; flex: none; }
+.pill.ready, .pill.done { background: var(--ready-bg); color: var(--ready-fg); }
+.pill.draft, .pill.open { background: var(--draft-bg); color: var(--draft-fg); }
+.pill.missing { background: var(--miss-bg); color: var(--miss-fg); }
+
+.dashed { flex: 1 1 200px; border: 2px dashed #9a8fa8; border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; background: rgba(255, 255, 255, .55); }
+.dashed span:first-child { font-size: 14px; font-weight: 600; }
+.dashed span:last-child { font-size: 14px; color: var(--muted); }
+
+.rows { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: grid; grid-template-columns: 84px 1fr; gap: 14px; font-size: 16px; line-height: 1.45; padding-bottom: 10px; border-bottom: 1px solid #eee7ea; }
+.kv:last-child { border-bottom: 0; padding-bottom: 0; }
+.kv b { font-weight: 700; }
+.kv span { color: var(--ink2); }
+.kv.small { font-size: 15px; border-bottom: 0; padding-bottom: 0; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs a { text-decoration: none; color: var(--ink); background: rgba(255, 255, 255, .8); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+.demo-note { font-size: 13px; color: var(--muted); }
+.error { color: var(--miss-fg); background: var(--miss-bg); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+
+.todo { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee7ea; font-size: 16px; }
+.todo:last-child { border-bottom: 0; }
+.todo .who { font-weight: 700; }
+.todo .due { font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+
+/* sign-in */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login { width: min(440px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 30px 30px 28px; border-radius: 24px; }
+.login h1 { font-size: 32px; }
+.login label { font-size: 14px; font-weight: 600; }
+.login input, .login select {
+  width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 14px; border: 2px solid #d9d2e3; background: #faf7fc; margin-top: 6px; color: var(--ink);
+}
+.login .btn { width: 100%; padding: 14px 20px; font-size: 16px; }
+.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  .page { padding: 16px 16px 48px; }
+  .kv { grid-template-columns: 64px 1fr; gap: 10px; }
+  .todo { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
