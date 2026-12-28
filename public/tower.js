@@ -13,22 +13,24 @@
       h('span', { class: 'name', text: w.name }),
       h('span', { class: 'topic', text: w.topic }),
       pill(w.st, w.status),
-      h('span', { class: 'meta', text: `Leading: ${w.leader} · outline due ${w.due}` })));
+      h('span', { class: 'meta', text: `Leading: ${w.leader} · outline due ${w.due}${w.overdue ? ' (overdue)' : ''}` })));
 
-    const later = d.later.map(date => h('div', { class: 'dashed' }, h('span', { text: date }), h('span', { text: 'Not started' })));
+    const later = d.later.map(x => h('div', { class: 'dashed' }, h('span', { text: x.date }), h('span', { text: x.status })));
+    const notices = (d.notices || []).map(n => h('p', { class: 'demo-note', text: 'Needs fixing in Notion: ' + n }));
 
     app.replaceChildren(
       h('div', { style: { display: 'flex', flexDirection: 'column', gap: '24px' } },
         h('header', {}, h('h1', { text: 'Four Fridays, one rhythm' }),
           h('p', { class: 'lede', text: `${d.month}. Every Friday needs an outline a week ahead, and the next two months should be planned before they arrive.` }),
           d.source === 'demo' ? h('p', { class: 'demo-note', text: 'Demo data: the names, dates and statuses are examples.' }) : null),
+        ...notices,
         h('section', { class: 'row', 'aria-label': 'Summary' }, tiles),
         h('section', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
           h('h2', { text: 'Pick a week to open its run-of-show' }),
           h('div', { class: 'row' }, weeks)),
         h('section', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
           h('h2', { text: 'Next two months' }),
-          h('p', { class: 'lede', style: { fontSize: '15px', margin: 0 }, text: 'Weeks with no outline show here so leaders are never planning a week ahead in a rush.' }),
+          h('p', { class: 'lede', style: { fontSize: '15px', margin: 0 }, text: 'Fridays further out. Anything not started shows here so leaders are never planning a week ahead in a rush.' }),
           h('div', { class: 'row', style: { gap: '12px' } }, later))));
   } catch (err) { if (err.message !== 'Signed out') showError(app, err); }
 })();

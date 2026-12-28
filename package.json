@@ -7,6 +7,6 @@
   "scripts": {
     "dev": "node dev-server.js",
     "demo": "HUB_PASSCODE=demo SESSION_SECRET=local-demo-secret-1234567890-abcdef LEADER_NAMES=Avery,Rowan,Jordan node dev-server.js",
-    "test": "node test/auth.test.js && node test/data.test.js"
+    "test": "node test/auth.test.js && node test/data.test.js && node test/plan.test.js"
   }
 }

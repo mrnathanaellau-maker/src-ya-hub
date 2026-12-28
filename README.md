@@ -1,6 +1,6 @@
 # SRC YA hub 🏡
 
-*Version 0.1 (Milestone 1), running on demo data.*
+*Version 0.2: reads Notion when connected, otherwise shows demo data.*
 
 A private hub for the leaders of the SRC young adult group. It looks like a little town in a valley. You walk your character along the path, and each building is a different part of the planning:
 
@@ -61,6 +61,16 @@ While a change is waiting for your approval, it has its own private preview addr
 The live website only changes when a change is **merged**, and that only happens when you say so.
 
 ---
+
+## Connecting Notion (real Fridays and to-dos)
+
+The hub reads two Notion lists inside the **SRC College Group Planning Page**: **Hub: Fridays** (one row per Friday night, with a real date) and **Hub: Tasks**. Keep the column names as they are, because the hub finds them by name.
+
+1. In Notion open **Settings → Connections → Develop or manage integrations → New integration**. Name it `SRC YA Hub`, type **Internal**, and allow read content. Copy its secret.
+2. Open the **SRC College Group Planning Page** in Notion, click **•••** (top right) → **Connections** → add `SRC YA Hub`. Do this on that page only, so the hub can never see anything else in your workspace.
+3. In Vercel add three variables (all environments): `NOTION_TOKEN` (the secret), `NOTION_FRIDAYS_DB` and `NOTION_TASKS_DB` (the IDs are in `.env.example`). Then **Redeploy**.
+
+With no `NOTION_TOKEN` the hub shows demo data. With one, it shows Notion data, and if Notion fails it shows an error. It never quietly shows demo data in place of real data. Changes in Notion show up within about a minute.
 
 ## Trying it on your own computer (optional)
 

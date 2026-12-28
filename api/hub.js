@@ -8,8 +8,10 @@ module.exports = async (req, res) => {
   try {
     const me = L.who(req);
     if (!me) return L.send(res, 401, { error: 'Please sign in.' });
-    L.send(res, 200, { me, ...D.getHub() });
+    const refresh = /(^|[?&])refresh=1(&|$)/.test(req.url || '');
+    L.send(res, 200, { me, ...(await D.getHub({ refresh, leaders: L.leaders() })) });
   } catch (e) {
-    L.send(res, 500, { error: e.message });
+    // Notion is on but failed: say so plainly. Never show demo data in its place.
+    L.send(res, 502, { error: 'Could not reach Notion. ' + e.message });
   }
 };

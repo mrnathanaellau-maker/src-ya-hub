@@ -5,7 +5,7 @@ const D = require('../api/_data');
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('ok  ' + name); };
 
-const hub = D.getHub();
+const hub = D.demoHub();
 const byId = Object.fromEntries(hub.buildings.map(b => [b.id, b]));
 
 test('the hub says its data is demo data', () => {

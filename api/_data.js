@@ -59,7 +59,7 @@ const WEEKS = [
   },
 ];
 
-const LATER = ['Fri Feb 5', 'Fri Feb 12', 'Fri Feb 19', 'Fri Feb 26'];
+const LATER = ['Fri Feb 5', 'Fri Feb 12', 'Fri Feb 19', 'Fri Feb 26'].map(date => ({ date, status: 'Not started', st: 'missing' }));
 
 const TODOS = [
   { who: 'Avery', t: 'Book the room for Friday.', due: 'Due Wed', st: 'open' },
@@ -72,24 +72,26 @@ const STATUS_WORD = { ready: 'Ready', draft: 'Draft', missing: 'No outline' };
 
 function weeks() { return WEEKS.map(w => ({ ...w, status: STATUS_WORD[w.st] })); }
 
-function summary(ws = weeks()) {
+function summary(ws = weeks(), extra = {}) {
   const ready = ws.filter(w => w.st === 'ready');
   const need = ws.filter(w => w.st !== 'ready');
-  const needText = need.map(w => `${w.week} ${w.st === 'draft' ? 'is a draft' : 'has no outline'}`).join('. ');
+  const needText = need.map(w => `${w.week} ${w.st === 'draft' ? 'is a draft' : 'has no outline'}${w.overdue ? ' and is overdue' : ''}`).join('. ');
   const firstDue = need.length ? need[0] : null; // weeks are in date order, so the first one needing work is due soonest
   const readyNums = ready.map(w => w.week.replace('Week ', ''));
   const readyText = ready.length ? `Week ${readyNums.join(', ')} ${ready.length === 1 ? 'is' : 'are'} set.` : 'None are set yet.';
   return [
     { label: 'Outlines ready', big: `${ready.length} of ${ws.length}`, sub: readyText, flag: false },
     { label: 'Needs attention', big: need.length === 1 ? '1 week' : `${need.length} weeks`, sub: need.length ? `${needText}. Next outline due ${firstDue.due}.` : 'Everything is on track.', flag: need.length > 0 },
-    { label: 'Planning day', big: 'Needs a date', sub: 'Not on the calendar yet. Bring pens, post-its and index cards.', flag: true },
+    extra.farUnplanned === undefined
+      ? { label: 'Planning day', big: 'Needs a date', sub: 'Not on the calendar yet. Bring pens, post-its and index cards.', flag: true }
+      : { label: 'Next two months', big: extra.farUnplanned === 0 ? 'On track' : `${extra.farUnplanned} to plan`, sub: extra.farUnplanned === 0 ? 'Every Friday in the next two months has a plan.' : 'Fridays further out with no outline started. Plan them before they arrive.', flag: extra.farUnplanned > 0 },
   ];
 }
 
 function openTodos(ts = TODOS) { return ts.filter(t => t.st === 'open').length; }
+const plural = (n, one, many) => n === 1 ? one : many;
 
-function buildings() {
-  const ws = weeks();
+function buildings(ws = weeks(), todos = TODOS, live = false) {
   const noOutline = ws.filter(w => w.st === 'missing').length;
   return [
     {
@@ -113,16 +115,16 @@ function buildings() {
       href: '/tower', hrefLabel: 'Go inside the tower →', badge: noOutline, soon: false,
     },
     {
-      id: 'chapel', name: 'Chapel', nav: 'Night plan', sub: 'Friday night run-of-show', ms: 'Milestone 1', title: `${ws[0].week} teaching night`,
-      items: ws[0].timeline,
+      id: 'chapel', name: 'Chapel', nav: 'Night plan', sub: 'Friday night run-of-show', ms: 'Milestone 1', title: ws[0] ? `${ws[0].name}: ${ws[0].date}` : 'No Fridays planned',
+      items: ws[0] ? ws[0].timeline : [{ k: '-', t: 'Add a Friday in Notion.' }, { k: '-', t: 'It will show up here.' }],
       note: 'Each week has its own timeline, food and worship plan. Open the chapel to switch weeks.',
       href: '/chapel?w=1', hrefLabel: 'Open the run-of-show →', badge: 0, soon: false,
     },
     {
       id: 'workshop', name: 'Workshop', nav: 'To-dos', sub: 'Leader to-dos', ms: 'Milestone 1', title: 'Open on the bench',
-      items: TODOS.filter(t => t.st === 'open').map(t => ({ k: t.who, t: `${t.t} ${t.due}.` })),
-      note: 'Demo tasks for now. The number on the sign counts what is still open.',
-      href: '/workshop', hrefLabel: 'Open the workshop →', badge: openTodos(), soon: false,
+      items: todos.filter(t => t.st === 'open').slice(0, 6).map(t => ({ k: t.who, t: `${t.t} ${t.due}.` })),
+      note: live ? 'From the Tasks list in Notion. The number on the sign counts what is still open.' : 'Demo tasks for now. The number on the sign counts what is still open.',
+      href: '/workshop', hrefLabel: 'Open the workshop →', badge: openTodos(todos), soon: false,
     },
     {
       id: 'post', name: 'Post Office', nav: 'Requests', sub: 'Requests and messages', ms: 'Milestone 2', title: 'Live request board',
@@ -144,17 +146,24 @@ function buildings() {
   ];
 }
 
-function getHub() {
-  const ws = weeks();
-  return {
-    source: 'demo',
-    month: MONTH,
-    buildings: buildings(),
-    weeks: ws,
-    summary: summary(ws),
-    later: LATER,
-    todos: TODOS,
-  };
+// Builds the whole payload from weeks, later Fridays and to-dos. Demo and Notion data both go through here.
+function assemble({ source, month, ws, later, todos, extra = {} }) {
+  return { source, month, buildings: buildings(ws, todos, source === 'notion'), weeks: ws, summary: summary(ws, extra), later, todos };
 }
 
-module.exports = { getHub, weeks, summary, buildings, openTodos, TODOS, WEEKS };
+function demoHub() { return assemble({ source: 'demo', month: MONTH, ws: weeks(), later: LATER, todos: TODOS }); }
+
+// The real hub reads Notion when it is switched on (NOTION_TOKEN is set). It never quietly falls back to demo data:
+// if Notion is on and fails, the error reaches the page. With no token at all, it is the demo.
+let cache = null;
+async function getHub({ refresh = false, today, leaders = [] } = {}) {
+  if (!process.env.NOTION_TOKEN) return demoHub();
+  const Dates = require('./_dates'), Notion = require('./_notion'), Plan = require('./_plan');
+  const day = today || Dates.dayKey();
+  if (!refresh && cache && cache.day === day && Date.now() - cache.at < 60000) return cache.hub;
+  const hub = Plan.buildHub(await Notion.loadFromNotion(day), day, leaders);
+  cache = { at: Date.now(), day, hub };
+  return hub;
+}
+
+module.exports = { getHub, demoHub, assemble, weeks, summary, buildings, openTodos, TODOS, WEEKS };
