@@ -36,6 +36,13 @@ test('settings complain, by name, about missing Notion settings', () => {
   assert.throws(() => N.settings({ NOTION_TOKEN: 'x' }), /NOTION_FRIDAYS_DB, NOTION_TASKS_DB/);
 });
 
+test('a token made of hidden dots gets a plain-English error before any network call', async () => {
+  const keep = process.env.NOTION_TOKEN;
+  process.env.NOTION_TOKEN = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022';
+  await N.notion('/users/me').then(() => assert.fail('should have thrown'), e => assert.ok(/not a real Notion secret/.test(e.message)));
+  if (keep === undefined) delete process.env.NOTION_TOKEN; else process.env.NOTION_TOKEN = keep;
+});
+
 test('shows the next four real Fridays, filling gaps with "Not planned yet"', () => {
   const hub = build([fri('2027-01-08', { status: 'Ready' }), fri('2027-01-22', { status: 'Draft' })]);
   assert.deepStrictEqual(hub.weeks.map(w => w.date), ['Fri Jan 8', 'Fri Jan 15', 'Fri Jan 22', 'Fri Jan 29']);

@@ -3,8 +3,10 @@ const NOTION_VERSION = '2022-06-28';
 const MAX_ROWS = 500; // a safety stop, far more than this group will ever have
 
 async function notion(path, method = 'GET', payload, tries = 0) {
-  const token = process.env.NOTION_TOKEN;
+  const token = (process.env.NOTION_TOKEN || '').trim();
   if (!token) throw new Error('NOTION_TOKEN is not set.');
+  // A real Notion secret is plain letters and numbers. Dots or other symbols mean the hidden "••••" was copied by mistake.
+  if (/[^\x21-\x7E]/.test(token)) throw new Error('NOTION_TOKEN in Vercel is not a real Notion secret (it has symbols such as dots in it). In Notion, click Show on the secret, use the Copy button, and paste it into Vercel again.');
   const r = await fetch('https://api.notion.com/v1' + path, {
     method,
     headers: { Authorization: 'Bearer ' + token, 'Notion-Version': NOTION_VERSION, 'Content-Type': 'application/json' },
